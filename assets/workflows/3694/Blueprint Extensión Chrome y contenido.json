@@ -1388,7 +1388,7 @@
                                         "label": "Preset Style",
                                         "validate": {
                                             "enum": [
-                                                "CARCKHÉTIC",
+                                                "CinemaTIC",
                                                 "CREATIVE",
                                                 "VIBRANT",
                                                 "NONE",

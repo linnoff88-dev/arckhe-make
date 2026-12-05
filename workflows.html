@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workflows Make.com | ARCKHÉ.Make VIP</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Workflows Make.com | ARCKHÉ.Make VIP</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -15,248 +38,7 @@
           }
         }
       }
-    }
-  </script>
-  <style>
-    body { background: #0f172a; }
-    .card-hover { transition: all 0.2s ease; }
-    .card-hover:hover { transform: translateY(-2px); border-color: #697B93; box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15); }
-    .badge-vip { background: linear-gradient(135deg, #6C67BD, #AA85B1); }
-    .badge-ai { background: linear-gradient(135deg, #ec4899, #f472b6); }
-    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
-    .scrollbar-thin::-webkit-scrollbar-track { background: #1e293b; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
-    .module-tag { transition: all 0.15s ease; }
-    .module-tag:hover { background: #697B93; color: #0f172a; }
-    .module-tag.active { background: #697B93; color: #0f172a; }
-    .category-item { transition: all 0.15s ease; }
-    .category-item:hover { color: #697B93; }
-    .category-item.active { color: #697B93; font-weight: 600; }
-    .modal-overlay { backdrop-filter: blur(4px); }
-    .image-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 100; display: none; }
-    .lightbox.active { display: flex; align-items: center; justify-content: center; }
-    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="text-white min-h-screen">
-
-  <!-- Header -->
-  <header class="bg-gradient-to-r from-dark-800 via-dark-700 to-dark-800 border-b border-dark-600">
-    <div class="max-w-7xl mx-auto px-4 py-6">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-4">
-          <a href="index.html" class="text-2xl font-bold text-red-500">ARCKHÉ.Make</a>
-          <span class="text-neutral-500">|</span>
-          <span class="text-amber-400 font-medium">Biblioteca de Workflows</span>
-          <a href="https://t.me/+dN1X5kYnfgFkNmQx" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full badge-vip text-dark-900 text-sm font-bold hover:shadow-lg hover:shadow-amber-500/30 transition-all">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
-            </svg>
-            VIP
-          </a>
-        </div>
-        <a href="index.html" class="text-neutral-400 hover:text-white transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </a>
-      </div>
-
-      <!-- Stats -->
-      <div class="grid grid-cols-3 gap-4 max-w-lg">
-        <div class="bg-dark-900/50 rounded-lg p-3 text-center border border-dark-600">
-          <div id="stat-workflows" class="text-2xl font-bold text-cyan-400">0</div>
-          <div class="text-xs text-neutral-400">Workflows</div>
-        </div>
-        <div class="bg-dark-900/50 rounded-lg p-3 text-center border border-dark-600">
-          <div id="stat-categories" class="text-2xl font-bold text-purple-400">0</div>
-          <div class="text-xs text-neutral-400">Categorias</div>
-        </div>
-        <div class="bg-dark-900/50 rounded-lg p-3 text-center border border-dark-600">
-          <div id="stat-modules" class="text-2xl font-bold text-pink-400">0</div>
-          <div class="text-xs text-neutral-400">Modulos</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Search -->
-  <div class="max-w-7xl mx-auto px-4 py-4">
-    <div class="relative max-w-xl">
-      <input type="text" id="search-input" placeholder="Buscar workflows por nome, modulo ou categoria..."
-        class="w-full px-4 py-3 pl-12 bg-dark-700 border border-dark-600 rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-cyan-500 transition-colors">
-      <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <div class="max-w-7xl mx-auto px-4 pb-12 flex gap-6">
-
-    <!-- Sidebar -->
-    <aside class="w-72 flex-shrink-0 hidden lg:block">
-      <div class="sticky top-4 space-y-6">
-
-        <!-- Categories -->
-        <div class="bg-dark-700 rounded-xl border border-dark-600 p-4">
-          <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Categorias</h3>
-          <div id="categories-list" class="space-y-1">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Top Modules -->
-        <div class="bg-dark-700 rounded-xl border border-dark-600 p-4">
-          <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Modulos Populares</h3>
-          <div id="modules-list" class="flex flex-wrap gap-2">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Sort -->
-        <div class="bg-dark-700 rounded-xl border border-dark-600 p-4">
-          <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Ordenar</h3>
-          <select id="sort-select" class="w-full px-3 py-2 bg-dark-900 border border-dark-600 rounded-lg text-white text-sm focus:outline-none focus:border-cyan-500">
-            <option value="name-asc">Nome (A-Z)</option>
-            <option value="name-desc">Nome (Z-A)</option>
-            <option value="nodes-desc">Mais Nodes</option>
-            <option value="nodes-asc">Menos Nodes</option>
-          </select>
-        </div>
-
-      </div>
-    </aside>
-
-    <!-- Workflows Grid -->
-    <main class="flex-1">
-      <div class="flex items-center justify-between mb-4">
-        <p id="results-count" class="text-neutral-400 text-sm">Carregando...</p>
-        <button id="clear-filters" class="hidden text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
-          Limpar filtros
-        </button>
-      </div>
-      <div id="workflows-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <!-- Populated by JS -->
-      </div>
-    </main>
-
-  </div>
-
-  <!-- Modal -->
-  <div id="modal" class="fixed inset-0 bg-black/80 modal-overlay z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-dark-700 rounded-2xl border border-dark-600 max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between p-6 border-b border-dark-600">
-        <h2 id="modal-title" class="text-xl font-bold text-white truncate pr-4"></h2>
-        <button onclick="closeModal()" class="p-2 hover:bg-dark-600 rounded-lg transition-colors">
-          <svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="flex-1 overflow-y-auto p-6 scrollbar-thin">
-        <!-- Images -->
-        <div id="modal-images" class="image-gallery mb-6"></div>
-
-        <!-- Info -->
-        <div class="grid md:grid-cols-2 gap-6 mb-6">
-          <div>
-            <h4 class="text-sm font-semibold text-neutral-400 mb-2">Informacoes</h4>
-            <div class="space-y-2 text-sm">
-              <div class="flex justify-between">
-                <span class="text-neutral-400">Nodes:</span>
-                <span id="modal-nodes" class="text-white font-medium"></span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-neutral-400">Imagens:</span>
-                <span id="modal-image-count" class="text-white font-medium"></span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-neutral-400">Fonte:</span>
-                <span class="text-amber-400 font-medium">ARCKHÉ VIP</span>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h4 class="text-sm font-semibold text-neutral-400 mb-2">Categorias</h4>
-            <div id="modal-categories" class="flex flex-wrap gap-2"></div>
-          </div>
-        </div>
-
-        <!-- Modules Used -->
-        <div class="mb-6">
-          <h4 class="text-sm font-semibold text-neutral-400 mb-2">Modulos Utilizados</h4>
-          <div id="modal-modules" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- JSON Preview -->
-        <div>
-          <h4 class="text-sm font-semibold text-neutral-400 mb-2">Preview do Blueprint</h4>
-          <pre id="modal-json" class="bg-dark-900 rounded-lg p-4 text-xs text-neutral-300 overflow-x-auto max-h-64 scrollbar-thin"></pre>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="flex items-center justify-between p-6 border-t border-dark-600 bg-dark-800">
-        <a href="https://t.me/+dN1X5kYnfgFkNmQx" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg badge-vip text-dark-900 font-semibold hover:shadow-lg transition-all">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
-          </svg>
-          Acessar no Telegram VIP
-        </a>
-        <div class="flex gap-2">
-          <button id="btn-copy" class="px-4 py-2 bg-dark-600 hover:bg-dark-500 text-white rounded-lg transition-colors text-sm">
-            Copiar JSON
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="">
-    <button class="absolute top-4 right-4 p-2 bg-dark-700 rounded-full hover:bg-dark-600 transition-colors">
-      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-      </svg>
-    </button>
-  </div>
-
-  <script>
-    let allWorkflows = [];
+    } </script> <style>body{background:#0f172a}.card-hover{transition:all .2s ease}.card-hover:hover{transform:translateY(-2px);border-color:#697b93;box-shadow:0 4px 20px rgba(56,189,248,.15)}.badge-vip{background:linear-gradient(135deg,#6c67bd,#aa85b1)}.badge-ai{background:linear-gradient(135deg,#ec4899,#f472b6)}.scrollbar-thin::-webkit-scrollbar{width:6px}.scrollbar-thin::-webkit-scrollbar-track{background:#1e293b}.scrollbar-thin::-webkit-scrollbar-thumb{background:#475569;border-radius:3px}.module-tag{transition:all .15s ease}.module-tag:hover{background:#697b93;color:#0f172a}.module-tag.active{background:#697b93;color:#0f172a}.category-item{transition:all .15s ease}.category-item:hover{color:#697b93}.category-item.active{color:#697b93;font-weight:600}.modal-overlay{backdrop-filter:blur(4px)}.image-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:100;display:none}.lightbox.active{display:flex;align-items:center;justify-content:center}.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="text-white min-h-screen"> <header class="bg-gradient-to-r from-dark-800 via-dark-700 to-dark-800 border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 py-6"> <div class="flex items-center justify-between mb-6"> <div class="flex items-center gap-4"> <a href="index.html" class="text-2xl font-bold text-red-500">ARCKHÉ.Make</a> <span class="text-neutral-500">|</span> <span class="text-amber-400 font-medium">Biblioteca de Workflows</span> <a href="https://t.me/+dN1X5kYnfgFkNmQx" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full badge-vip text-dark-900 text-sm font-bold hover:shadow-lg hover:shadow-amber-500/30 transition-all"> <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"> <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/> </svg> VIP </a> </div> <a href="index.html" class="text-neutral-400 hover:text-white transition-colors"> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/> </svg> </a> </div> <div class="grid grid-cols-3 gap-4 max-w-lg"> <div class="bg-dark-900/50 rounded-lg p-3 text-center border border-dark-600"> <div id="stat-workflows" class="text-2xl font-bold text-cyan-400">0</div> <div class="text-xs text-neutral-400">Workflows</div> </div> <div class="bg-dark-900/50 rounded-lg p-3 text-center border border-dark-600"> <div id="stat-categories" class="text-2xl font-bold text-purple-400">0</div> <div class="text-xs text-neutral-400">Categorias</div> </div> <div class="bg-dark-900/50 rounded-lg p-3 text-center border border-dark-600"> <div id="stat-modules" class="text-2xl font-bold text-pink-400">0</div> <div class="text-xs text-neutral-400">Modulos</div> </div> </div> </div> </header> <div class="max-w-7xl mx-auto px-4 py-4"> <div class="relative max-w-xl"> <input id="search-input" placeholder="Buscar workflows por nome, modulo ou categoria..." class="w-full px-4 py-3 pl-12 bg-dark-700 border border-dark-600 rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-cyan-500 transition-colors"> <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/> </svg> </div> </div> <div class="max-w-7xl mx-auto px-4 pb-12 flex gap-6"> <aside class="w-72 flex-shrink-0 hidden lg:block"> <div class="sticky top-4 space-y-6"> <div class="bg-dark-700 rounded-xl border border-dark-600 p-4"> <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Categorias</h3> <div id="categories-list" class="space-y-1"> </div> </div> <div class="bg-dark-700 rounded-xl border border-dark-600 p-4"> <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Modulos Populares</h3> <div id="modules-list" class="flex flex-wrap gap-2"> </div> </div> <div class="bg-dark-700 rounded-xl border border-dark-600 p-4"> <h3 class="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">Ordenar</h3> <select id="sort-select" class="w-full px-3 py-2 bg-dark-900 border border-dark-600 rounded-lg text-white text-sm focus:outline-none focus:border-cyan-500"> <option value="name-asc">Nome (A-Z)</option> <option value="name-desc">Nome (Z-A)</option> <option value="nodes-desc">Mais Nodes</option> <option value="nodes-asc">Menos Nodes</option> </select> </div> </div> </aside> <main class="flex-1"> <div class="flex items-center justify-between mb-4"> <p id="results-count" class="text-neutral-400 text-sm">Carregando...</p> <button id="clear-filters" class="hidden text-sm text-cyan-400 hover:text-cyan-300 transition-colors"> Limpar filtros </button> </div> <div id="workflows-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"> </div> </main> </div> <div id="modal" class="fixed inset-0 bg-black/80 modal-overlay z-50 hidden items-center justify-center p-4 overflow-y-auto"> <div class="bg-dark-700 rounded-2xl border border-dark-600 max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"> <div class="flex items-center justify-between p-6 border-b border-dark-600"> <h2 id="modal-title" class="text-xl font-bold text-white truncate pr-4"></h2> <button onclick="closeModal()" class="p-2 hover:bg-dark-600 rounded-lg transition-colors"> <svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/> </svg> </button> </div> <div class="flex-1 overflow-y-auto p-6 scrollbar-thin"> <div id="modal-images" class="image-gallery mb-6"></div> <div class="grid md:grid-cols-2 gap-6 mb-6"> <div> <h4 class="text-sm font-semibold text-neutral-400 mb-2">Informacoes</h4> <div class="space-y-2 text-sm"> <div class="flex justify-between"> <span class="text-neutral-400">Nodes:</span> <span id="modal-nodes" class="text-white font-medium"></span> </div> <div class="flex justify-between"> <span class="text-neutral-400">Imagens:</span> <span id="modal-image-count" class="text-white font-medium"></span> </div> <div class="flex justify-between"> <span class="text-neutral-400">Fonte:</span> <span class="text-amber-400 font-medium">ARCKHÉ VIP</span> </div> </div> </div> <div> <h4 class="text-sm font-semibold text-neutral-400 mb-2">Categorias</h4> <div id="modal-categories" class="flex flex-wrap gap-2"></div> </div> </div> <div class="mb-6"> <h4 class="text-sm font-semibold text-neutral-400 mb-2">Modulos Utilizados</h4> <div id="modal-modules" class="flex flex-wrap gap-2"></div> </div> <div> <h4 class="text-sm font-semibold text-neutral-400 mb-2">Preview do Blueprint</h4> <pre id="modal-json" class="bg-dark-900 rounded-lg p-4 text-xs text-neutral-300 overflow-x-auto max-h-64 scrollbar-thin"></pre> </div> </div> <div class="flex items-center justify-between p-6 border-t border-dark-600 bg-dark-800"> <a href="https://t.me/+dN1X5kYnfgFkNmQx" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg badge-vip text-dark-900 font-semibold hover:shadow-lg transition-all"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"> <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/> </svg> Acessar no Telegram VIP </a> <div class="flex gap-2"> <button id="btn-copy" class="px-4 py-2 bg-dark-600 hover:bg-dark-500 text-white rounded-lg transition-colors text-sm"> Copiar JSON </button> </div> </div> </div> </div> <div id="lightbox" class="lightbox" onclick="closeLightbox()"> <img id="lightbox-img" src="" alt=""> <button class="absolute top-4 right-4 p-2 bg-dark-700 rounded-full hover:bg-dark-600 transition-colors"> <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/> </svg> </button> </div> <script> let allWorkflows = [];
     let filteredWorkflows = [];
     let currentCategory = null;
     let selectedModules = new Set();
@@ -571,8 +353,45 @@
     });
 
     // Initialize
-    loadData();
-  </script>
-
-</body>
-</html>
+    loadData(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

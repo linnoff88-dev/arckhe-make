@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 3.5 - Extensoes Chrome com IA | ARCKHÉ.Make</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 3.5 - Extensoes Chrome com IA | ARCKHÉ.Make</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -21,174 +44,7 @@
           }
         }
       }
-    }
-  </script>
-  <style>
-    /* Light mode overrides */
-    html:not(.dark) {
-      --bg-primary: #ffffff;
-      --bg-secondary: #f3f4f6;
-      --text-primary: #111827;
-      --text-secondary: #4b5563;
-    }
-
-    html:not(.dark) body {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
-    }
-
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-white min-h-screen">
-
-  <!-- Navigation -->
-  <nav class="bg-dark-800 border-b border-dark-600 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center space-x-4">
-          <a href="../index.html" class="text-xl font-bold text-red-500 flex items-center gap-2">
-            <span>ARCKHÉ.Make</span>
-          </a>
-          <span class="text-neutral-500">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">
-            ARCKHÉ AI
-          </a>
-        </div>
-        <div class="flex items-center space-x-4">
-          <a href="../trilha1/index.html" class="px-4 py-2 rounded-lg text-neutral-400 hover:bg-dark-700 transition-colors">
-            <span class="font-medium">Fundamentos</span>
-          </a>
-          <a href="../trilha2/index.html" class="px-4 py-2 rounded-lg text-neutral-400 hover:bg-dark-700 transition-colors">
-            <span class="font-medium">Tecnicas</span>
-          </a>
-          <a href="index.html" class="px-4 py-2 rounded-lg bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 transition-colors">
-            <span class="font-medium">Avancado</span>
-          </a>
-          <button onclick="toggleTheme()" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors">
-            <span id="theme-icon">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-              </svg>
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="max-w-4xl mx-auto px-4 py-4">
-    <nav class="flex items-center space-x-2 text-sm text-neutral-500">
-      <a href="../index.html" class="hover:text-purple-400">Curso</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-purple-400">Trilha 3</a>
-      <span>/</span>
-      <span class="text-purple-400">Modulo 3.5</span>
-    </nav>
-  </div>
-
-  <!-- Module Header -->
-  <header class="max-w-4xl mx-auto px-4 py-8">
-    <div class="flex items-center gap-3 mb-4">
-      <span class="text-purple-400 font-bold text-xl">3.5</span>
-      <span class="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-medium">
-        TRILHA 3 - AVANCADO
-      </span>
-      <span class="text-neutral-500 text-sm">~45 min</span>
-    </div>
-    <h1 class="text-3xl md:text-4xl font-bold mb-4 text-purple-400">
-      Extensoes Chrome com IA
-    </h1>
-    <p class="text-lg text-neutral-400 mb-6">
-      Aprenda a criar extensoes Chrome que integram IA diretamente no navegador.
-      De verificadores de fatos a resumidores e assistentes visuais, o navegador se torna sua interface de IA.
-    </p>
-    <div class="flex items-center gap-4 text-sm text-neutral-500">
-      <span>6 topicos</span>
-      <span>|</span>
-      <span>Nivel: Avancado</span>
-      <span>|</span>
-      <span>Pre-requisitos: JavaScript basico</span>
-    </div>
-  </header>
-
-  <!-- Topics Content -->
-  <main class="max-w-4xl mx-auto px-4 pb-16">
-
-    <!-- Topic 1 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">1</span>
-          <h2 class="text-xl font-bold text-white">Anatomia de uma extensao</h2>
-        </div>
-      </div>
-      <div class="p-6 space-y-6">
-        <div class="bg-dark-700/50 rounded-lg p-4 space-y-4">
-          <div>
-            <span class="text-purple-400 font-semibold">O que e:</span>
-            <p class="text-neutral-300 mt-1">
-              Estrutura tecnica de extensoes Chrome: manifest.json define metadados, background scripts rodam em segundo plano, content scripts interagem com paginas, popup e a interface do usuario.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Por que aprender:</span>
-            <p class="text-neutral-300 mt-1">
-              Entender a estrutura permite criar, modificar e debugar extensoes para casos especificos de automacao e IA.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Conceitos-chave:</span>
-            <p class="text-neutral-300 mt-1">
-              Manifest.json, Background script, Content script, Popup, Permissions.
-            </p>
-          </div>
-        </div>
-
-        <!-- Structure Diagram -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Estrutura de Arquivos</h4>
-          <pre class="text-neutral-300 text-sm overflow-x-auto"><code>minha-extensao/
+    } </script> <style>html:not(.dark){--bg-primary:#ffffff;--bg-secondary:#f3f4f6;--text-primary:#111827;--text-secondary:#4b5563}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}.topic-explanation{display:none}.topic-explanation.active{display:block}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-white min-h-screen"> <nav class="bg-dark-800 border-b border-dark-600 sticky top-0 z-50"> <div class="max-w-7xl mx-auto px-4 py-4"> <div class="flex items-center justify-between"> <div class="flex items-center space-x-4"> <a href="../index.html" class="text-xl font-bold text-red-500 flex items-center gap-2"> <span>ARCKHÉ.Make</span> </a> <span class="text-neutral-500">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors"> ARCKHÉ AI </a> </div> <div class="flex items-center space-x-4"> <a href="../trilha1/index.html" class="px-4 py-2 rounded-lg text-neutral-400 hover:bg-dark-700 transition-colors"> <span class="font-medium">Fundamentos</span> </a> <a href="../trilha2/index.html" class="px-4 py-2 rounded-lg text-neutral-400 hover:bg-dark-700 transition-colors"> <span class="font-medium">Tecnicas</span> </a> <a href="index.html" class="px-4 py-2 rounded-lg bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 transition-colors"> <span class="font-medium">Avancado</span> </a> <button onclick="toggleTheme()" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors"> <span id="theme-icon"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> </span> </button> </div> </div> </div> </nav> <div class="max-w-4xl mx-auto px-4 py-4"> <nav class="flex items-center space-x-2 text-sm text-neutral-500"> <a href="../index.html" class="hover:text-purple-400">Curso</a> <span>/</span> <a href="index.html" class="hover:text-purple-400">Trilha 3</a> <span>/</span> <span class="text-purple-400">Modulo 3.5</span> </nav> </div> <header class="max-w-4xl mx-auto px-4 py-8"> <div class="flex items-center gap-3 mb-4"> <span class="text-purple-400 font-bold text-xl">3.5</span> <span class="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-medium"> TRILHA 3 - AVANCADO </span> <span class="text-neutral-500 text-sm">~45 min</span> </div> <h1 class="text-3xl md:text-4xl font-bold mb-4 text-purple-400"> Extensoes Chrome com IA </h1> <p class="text-lg text-neutral-400 mb-6"> Aprenda a criar extensoes Chrome que integram IA diretamente no navegador. De verificadores de fatos a resumidores e assistentes visuais, o navegador se torna sua interface de IA. </p> <div class="flex items-center gap-4 text-sm text-neutral-500"> <span>6 topicos</span> <span>|</span> <span>Nivel: Avancado</span> <span>|</span> <span>Pre-requisitos: JavaScript basico</span> </div> </header> <main class="max-w-4xl mx-auto px-4 pb-16"> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">1</span> <h2 class="text-xl font-bold text-white">Anatomia de uma extensao</h2> </div> </div> <div class="p-6 space-y-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-4"> <div> <span class="text-purple-400 font-semibold">O que e:</span> <p class="text-neutral-300 mt-1"> Estrutura tecnica de extensoes Chrome: manifest.json define metadados, background scripts rodam em segundo plano, content scripts interagem com paginas, popup e a interface do usuario. </p> </div> <div> <span class="text-purple-400 font-semibold">Por que aprender:</span> <p class="text-neutral-300 mt-1"> Entender a estrutura permite criar, modificar e debugar extensoes para casos especificos de automacao e IA. </p> </div> <div> <span class="text-purple-400 font-semibold">Conceitos-chave:</span> <p class="text-neutral-300 mt-1"> Manifest.json, Background script, Content script, Popup, Permissions. </p> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Estrutura de Arquivos</h4> <pre class="text-neutral-300 text-sm overflow-x-auto"><code>minha-extensao/
 ├── manifest.json      # Configuracao principal
 ├── background.js      # Script em segundo plano
 ├── content.js         # Injeta na pagina
@@ -198,13 +54,7 @@
 └── icons/
     ├── icon16.png
     ├── icon48.png
-    └── icon128.png</code></pre>
-        </div>
-
-        <!-- Manifest Example -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Manifest.json Basico</h4>
-          <pre class="text-neutral-300 text-sm overflow-x-auto"><code>{
+    └── icon128.png</code></pre> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Manifest.json Basico</h4> <pre class="text-neutral-300 text-sm overflow-x-auto"><code>{
   "manifest_version": 3,
   "name": "Minha Extensao IA",
   "version": "1.0",
@@ -222,45 +72,7 @@
     "matches": ["<all_urls>"],
     "js": ["content.js"]
   }]
-}</code></pre>
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 2 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">2</span>
-          <h2 class="text-xl font-bold text-white">Extensao + Webhook</h2>
-        </div>
-      </div>
-      <div class="p-6 space-y-6">
-        <div class="bg-dark-700/50 rounded-lg p-4 space-y-4">
-          <div>
-            <span class="text-purple-400 font-semibold">O que e:</span>
-            <p class="text-neutral-300 mt-1">
-              Extensao que envia dados da pagina para webhook no Make. Captura conteudo, formularios, acoes do usuario e dispara automacoes.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Por que aprender:</span>
-            <p class="text-neutral-300 mt-1">
-              Ponte entre navegador e automacao. Permite automatizar qualquer coisa que usuario faz manualmente no browser.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Conceitos-chave:</span>
-            <p class="text-neutral-300 mt-1">
-              DOM access, Data extraction, Webhook POST, Context menu integration.
-            </p>
-          </div>
-        </div>
-
-        <!-- Code Example -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Enviando Dados para Make</h4>
-          <pre class="text-neutral-300 text-sm overflow-x-auto"><code>// content.js - Captura texto selecionado e envia ao Make
+}</all_urls></code></pre> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">2</span> <h2 class="text-xl font-bold text-white">Extensao + Webhook</h2> </div> </div> <div class="p-6 space-y-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-4"> <div> <span class="text-purple-400 font-semibold">O que e:</span> <p class="text-neutral-300 mt-1"> Extensao que envia dados da pagina para webhook no Make. Captura conteudo, formularios, acoes do usuario e dispara automacoes. </p> </div> <div> <span class="text-purple-400 font-semibold">Por que aprender:</span> <p class="text-neutral-300 mt-1"> Ponte entre navegador e automacao. Permite automatizar qualquer coisa que usuario faz manualmente no browser. </p> </div> <div> <span class="text-purple-400 font-semibold">Conceitos-chave:</span> <p class="text-neutral-300 mt-1"> DOM access, Data extraction, Webhook POST, Context menu integration. </p> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Enviando Dados para Make</h4> <pre class="text-neutral-300 text-sm overflow-x-auto"><code>// content.js - Captura texto selecionado e envia ao Make
 document.addEventListener('mouseup', async () => {
   const selectedText = window.getSelection().toString().trim();
 
@@ -278,69 +90,7 @@ document.addEventListener('mouseup', async () => {
 
     console.log('Enviado ao Make:', await response.json());
   }
-});</code></pre>
-        </div>
-
-        <!-- Use Cases -->
-        <div class="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-2">Casos de Uso</h4>
-          <ul class="space-y-1 text-neutral-300 text-sm">
-            <li>- Clipper de artigos para Notion/Airtable</li>
-            <li>- Captura de leads de LinkedIn para CRM</li>
-            <li>- Monitoramento de precos em e-commerces</li>
-            <li>- Traducao automatica de paginas selecionadas</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 3 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">3</span>
-          <h2 class="text-xl font-bold text-white">Truth Pilot: verificador de fatos</h2>
-        </div>
-      </div>
-      <div class="p-6 space-y-6">
-        <div class="bg-dark-700/50 rounded-lg p-4 space-y-4">
-          <div>
-            <span class="text-purple-400 font-semibold">O que e:</span>
-            <p class="text-neutral-300 mt-1">
-              Extensao que verifica veracidade de texto selecionado usando IA e busca web. Seleciona uma afirmacao, extensao pesquisa fontes e valida se e fato ou fake.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Por que aprender:</span>
-            <p class="text-neutral-300 mt-1">
-              Exemplo pratico de extensao util com IA. Demonstra integracao de LLM com busca web e interface no navegador.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Conceitos-chave:</span>
-            <p class="text-neutral-300 mt-1">
-              Text selection, Fact verification, Search integration, Result overlay.
-            </p>
-          </div>
-        </div>
-
-        <!-- Flow -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Fluxo do Truth Pilot</h4>
-          <ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside">
-            <li>Usuario seleciona texto com afirmacao</li>
-            <li>Clica no icone da extensao ou usa atalho</li>
-            <li>Extensao envia texto ao webhook Make</li>
-            <li>Make busca no Google/Bing por fontes</li>
-            <li>GPT analisa fontes e dá veredicto</li>
-            <li>Extensao exibe resultado: Verdadeiro / Falso / Inconclusivo</li>
-          </ol>
-        </div>
-
-        <!-- Prompt Example -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Prompt de Verificacao</h4>
-          <pre class="text-neutral-300 text-sm overflow-x-auto"><code>Voce e um fact-checker especializado.
+});</code></pre> </div> <div class="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-2">Casos de Uso</h4> <ul class="space-y-1 text-neutral-300 text-sm"> <li>- Clipper de artigos para Notion/Airtable</li> <li>- Captura de leads de LinkedIn para CRM</li> <li>- Monitoramento de precos em e-commerces</li> <li>- Traducao automatica de paginas selecionadas</li> </ul> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">3</span> <h2 class="text-xl font-bold text-white">Truth Pilot: verificador de fatos</h2> </div> </div> <div class="p-6 space-y-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-4"> <div> <span class="text-purple-400 font-semibold">O que e:</span> <p class="text-neutral-300 mt-1"> Extensao que verifica veracidade de texto selecionado usando IA e busca web. Seleciona uma afirmacao, extensao pesquisa fontes e valida se e fato ou fake. </p> </div> <div> <span class="text-purple-400 font-semibold">Por que aprender:</span> <p class="text-neutral-300 mt-1"> Exemplo pratico de extensao util com IA. Demonstra integracao de LLM com busca web e interface no navegador. </p> </div> <div> <span class="text-purple-400 font-semibold">Conceitos-chave:</span> <p class="text-neutral-300 mt-1"> Text selection, Fact verification, Search integration, Result overlay. </p> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Fluxo do Truth Pilot</h4> <ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside"> <li>Usuario seleciona texto com afirmacao</li> <li>Clica no icone da extensao ou usa atalho</li> <li>Extensao envia texto ao webhook Make</li> <li>Make busca no Google/Bing por fontes</li> <li>GPT analisa fontes e dá veredicto</li> <li>Extensao exibe resultado: Verdadeiro / Falso / Inconclusivo</li> </ol> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Prompt de Verificacao</h4> <pre class="text-neutral-300 text-sm overflow-x-auto"><code>Voce e um fact-checker especializado.
 
 Afirmacao a verificar:
 "{texto_selecionado}"
@@ -359,45 +109,7 @@ Responda em JSON:
   "confianca": 0-100,
   "explicacao": "breve explicacao",
   "fontes": ["url1", "url2"]
-}</code></pre>
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 4 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">4</span>
-          <h2 class="text-xl font-bold text-white">Summarizer: resumidor</h2>
-        </div>
-      </div>
-      <div class="p-6 space-y-6">
-        <div class="bg-dark-700/50 rounded-lg p-4 space-y-4">
-          <div>
-            <span class="text-purple-400 font-semibold">O que e:</span>
-            <p class="text-neutral-300 mt-1">
-              Extensao que resume paginas inteiras ou textos selecionados usando LLM. Um clique para versao condensada de qualquer conteudo web.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Por que aprender:</span>
-            <p class="text-neutral-300 mt-1">
-              Aplicacao pratica e popular de IA no navegador. Demonstra extracao de conteudo e processamento com LLM.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Conceitos-chave:</span>
-            <p class="text-neutral-300 mt-1">
-              Page content extraction, Text summarization, Summary display, Format options.
-            </p>
-          </div>
-        </div>
-
-        <!-- Implementation -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Extraindo Conteudo da Pagina</h4>
-          <pre class="text-neutral-300 text-sm overflow-x-auto"><code>// content.js - Extrai conteudo principal da pagina
+}</code></pre> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">4</span> <h2 class="text-xl font-bold text-white">Summarizer: resumidor</h2> </div> </div> <div class="p-6 space-y-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-4"> <div> <span class="text-purple-400 font-semibold">O que e:</span> <p class="text-neutral-300 mt-1"> Extensao que resume paginas inteiras ou textos selecionados usando LLM. Um clique para versao condensada de qualquer conteudo web. </p> </div> <div> <span class="text-purple-400 font-semibold">Por que aprender:</span> <p class="text-neutral-300 mt-1"> Aplicacao pratica e popular de IA no navegador. Demonstra extracao de conteudo e processamento com LLM. </p> </div> <div> <span class="text-purple-400 font-semibold">Conceitos-chave:</span> <p class="text-neutral-300 mt-1"> Page content extraction, Text summarization, Summary display, Format options. </p> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Extraindo Conteudo da Pagina</h4> <pre class="text-neutral-300 text-sm overflow-x-auto"><code>// content.js - Extrai conteudo principal da pagina
 function extractMainContent() {
   // Tenta pegar o article principal
   let content = document.querySelector('article')?.innerText;
@@ -421,84 +133,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     const content = extractMainContent();
     sendResponse({ content });
   }
-});</code></pre>
-        </div>
-
-        <!-- Output Options -->
-        <div class="grid md:grid-cols-3 gap-3">
-          <div class="bg-dark-700/50 rounded-lg p-3 text-center">
-            <span class="text-emerald-400 font-semibold text-sm">Bullet Points</span>
-            <p class="text-neutral-400 text-xs mt-1">Lista com pontos principais</p>
-          </div>
-          <div class="bg-dark-700/50 rounded-lg p-3 text-center">
-            <span class="text-blue-400 font-semibold text-sm">Paragrafo</span>
-            <p class="text-neutral-400 text-xs mt-1">Resumo em texto corrido</p>
-          </div>
-          <div class="bg-dark-700/50 rounded-lg p-3 text-center">
-            <span class="text-purple-400 font-semibold text-sm">TL;DR</span>
-            <p class="text-neutral-400 text-xs mt-1">Uma frase apenas</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 5 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">5</span>
-          <h2 class="text-xl font-bold text-white">Claude Vision no navegador</h2>
-        </div>
-      </div>
-      <div class="p-6 space-y-6">
-        <div class="bg-dark-700/50 rounded-lg p-4 space-y-4">
-          <div>
-            <span class="text-purple-400 font-semibold">O que e:</span>
-            <p class="text-neutral-300 mt-1">
-              Extensao que usa Claude Vision (ou GPT-4 Vision) para analisar imagens na pagina. Descreve, extrai texto, identifica elementos visuais.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Por que aprender:</span>
-            <p class="text-neutral-300 mt-1">
-              Vision AI abre possibilidades unicas de automacao visual diretamente no navegador. Analise de screenshots, graficos, documentos.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Conceitos-chave:</span>
-            <p class="text-neutral-300 mt-1">
-              Claude Vision API, Image capture, Visual analysis, OCR, Element detection.
-            </p>
-          </div>
-        </div>
-
-        <!-- Use Cases -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Casos de Uso Vision</h4>
-          <div class="grid md:grid-cols-2 gap-3 text-sm">
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-emerald-400 font-semibold">OCR de Imagens</span>
-              <p class="text-neutral-300 mt-1">Extrair texto de prints, fotos de documentos</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-blue-400 font-semibold">Analise de Graficos</span>
-              <p class="text-neutral-300 mt-1">Interpretar dados de charts e dashboards</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-amber-400 font-semibold">Descricao de Produtos</span>
-              <p class="text-neutral-300 mt-1">Gerar descricoes a partir de fotos</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-pink-400 font-semibold">Alt Text Automatico</span>
-              <p class="text-neutral-300 mt-1">Gerar descricoes para acessibilidade</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Code Example -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Capturando Imagem para Analise</h4>
-          <pre class="text-neutral-300 text-sm overflow-x-auto"><code>// Captura imagem e converte para base64
+});</code></pre> </div> <div class="grid md:grid-cols-3 gap-3"> <div class="bg-dark-700/50 rounded-lg p-3 text-center"> <span class="text-emerald-400 font-semibold text-sm">Bullet Points</span> <p class="text-neutral-400 text-xs mt-1">Lista com pontos principais</p> </div> <div class="bg-dark-700/50 rounded-lg p-3 text-center"> <span class="text-blue-400 font-semibold text-sm">Paragrafo</span> <p class="text-neutral-400 text-xs mt-1">Resumo em texto corrido</p> </div> <div class="bg-dark-700/50 rounded-lg p-3 text-center"> <span class="text-purple-400 font-semibold text-sm">TL;DR</span> <p class="text-neutral-400 text-xs mt-1">Uma frase apenas</p> </div> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">5</span> <h2 class="text-xl font-bold text-white">Claude Vision no navegador</h2> </div> </div> <div class="p-6 space-y-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-4"> <div> <span class="text-purple-400 font-semibold">O que e:</span> <p class="text-neutral-300 mt-1"> Extensao que usa Claude Vision (ou GPT-4 Vision) para analisar imagens na pagina. Descreve, extrai texto, identifica elementos visuais. </p> </div> <div> <span class="text-purple-400 font-semibold">Por que aprender:</span> <p class="text-neutral-300 mt-1"> Vision AI abre possibilidades unicas de automacao visual diretamente no navegador. Analise de screenshots, graficos, documentos. </p> </div> <div> <span class="text-purple-400 font-semibold">Conceitos-chave:</span> <p class="text-neutral-300 mt-1"> Claude Vision API, Image capture, Visual analysis, OCR, Element detection. </p> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Casos de Uso Vision</h4> <div class="grid md:grid-cols-2 gap-3 text-sm"> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-emerald-400 font-semibold">OCR de Imagens</span> <p class="text-neutral-300 mt-1">Extrair texto de prints, fotos de documentos</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-blue-400 font-semibold">Analise de Graficos</span> <p class="text-neutral-300 mt-1">Interpretar dados de charts e dashboards</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-amber-400 font-semibold">Descricao de Produtos</span> <p class="text-neutral-300 mt-1">Gerar descricoes a partir de fotos</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-pink-400 font-semibold">Alt Text Automatico</span> <p class="text-neutral-300 mt-1">Gerar descricoes para acessibilidade</p> </div> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Capturando Imagem para Analise</h4> <pre class="text-neutral-300 text-sm overflow-x-auto"><code>// Captura imagem e converte para base64
 async function captureAndAnalyze(imgElement) {
   // Cria canvas para converter imagem
   const canvas = document.createElement('canvas');
@@ -521,148 +156,7 @@ async function captureAndAnalyze(imgElement) {
   });
 
   return await response.json();
-}</code></pre>
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 6 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">6</span>
-          <h2 class="text-xl font-bold text-white">AI Copilot para imagens</h2>
-        </div>
-      </div>
-      <div class="p-6 space-y-6">
-        <div class="bg-dark-700/50 rounded-lg p-4 space-y-4">
-          <div>
-            <span class="text-purple-400 font-semibold">O que e:</span>
-            <p class="text-neutral-300 mt-1">
-              Extensao que gera ou edita imagens contextualmente. Usuario seleciona area, descreve alteracao desejada, e IA executa. Edicao inline no navegador.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Por que aprender:</span>
-            <p class="text-neutral-300 mt-1">
-              Edicao de imagem com IA sem sair do fluxo de trabalho. Gera variacoes, remove fundos, adiciona elementos diretamente onde precisa.
-            </p>
-          </div>
-          <div>
-            <span class="text-purple-400 font-semibold">Conceitos-chave:</span>
-            <p class="text-neutral-300 mt-1">
-              Image generation, Context awareness, Edit overlay, Inline editing.
-            </p>
-          </div>
-        </div>
-
-        <!-- Features -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Funcionalidades do Copilot</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm">
-            <li class="flex items-start gap-2">
-              <span class="text-purple-400">1.</span>
-              <span><strong>Gerar Variantes:</strong> Cria variacoes de imagens existentes</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-purple-400">2.</span>
-              <span><strong>Remover Fundo:</strong> Remove background com 1 clique</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-purple-400">3.</span>
-              <span><strong>Expandir:</strong> Estende imagem com outpainting</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-purple-400">4.</span>
-              <span><strong>Editar Area:</strong> Seleciona regiao e descreve mudanca</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-purple-400">5.</span>
-              <span><strong>Upscale:</strong> Aumenta resolucao com IA</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Integration Flow -->
-        <div class="bg-dark-700/50 rounded-lg p-4">
-          <h4 class="text-purple-400 font-semibold mb-3">Fluxo de Integracao</h4>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <div class="bg-blue-500/20 border border-blue-500/50 rounded px-2 py-1 text-blue-400">Selecao no Browser</div>
-            <span class="text-neutral-500">&rarr;</span>
-            <div class="bg-amber-500/20 border border-amber-500/50 rounded px-2 py-1 text-amber-400">Captura + Prompt</div>
-            <span class="text-neutral-500">&rarr;</span>
-            <div class="bg-purple-500/20 border border-purple-500/50 rounded px-2 py-1 text-purple-400">Webhook Make</div>
-            <span class="text-neutral-500">&rarr;</span>
-            <div class="bg-emerald-500/20 border border-emerald-500/50 rounded px-2 py-1 text-emerald-400">DALL-E / Replicate</div>
-            <span class="text-neutral-500">&rarr;</span>
-            <div class="bg-pink-500/20 border border-pink-500/50 rounded px-2 py-1 text-pink-400">Exibe no Browser</div>
-          </div>
-        </div>
-
-        <!-- Tips -->
-        <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4">
-          <h4 class="text-amber-400 font-semibold mb-3">Dicas de Implementacao</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm">
-            <li class="flex items-start gap-2">
-              <span class="text-amber-400">-</span>
-              <span>Use Replicate para modelos especificos (upscale, remove bg)</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-amber-400">-</span>
-              <span>DALL-E 3 para geracao e edicao geral</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-amber-400">-</span>
-              <span>Exiba loading overlay enquanto processa</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-amber-400">-</span>
-              <span>Oferca opcao de download do resultado</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Module Footer -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-lg mb-1">Proximo Modulo</h3>
-          <p class="text-neutral-400">3.6 - Micro SaaS com Make</p>
-        </div>
-        <a href="modulo-3-6.html" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-medium rounded-lg transition-colors">
-          Continuar
-        </a>
-      </div>
-    </div>
-
-    <!-- Navigation -->
-    <div class="flex justify-between mt-8">
-      <a href="modulo-3-4.html" class="px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 transition-colors">
-        Modulo Anterior
-      </a>
-      <a href="index.html" class="px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 transition-colors">
-        Voltar para Trilha 3
-      </a>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark-800 border-t border-dark-600 py-8">
-    <div class="max-w-6xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 text-sm">
-        ARCKHÉ.Make - Baseado em 174 automacoes documentadas do grupo Telegram
-      </p>
-      <p class="text-neutral-600 text-xs mt-2">
-        Ultima atualizacao: Janeiro 2026
-      </p>
-    </div>
-  </footer>
-
-  <script>
-    function toggleTheme() {
+}</code></pre> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6 overflow-hidden"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center">6</span> <h2 class="text-xl font-bold text-white">AI Copilot para imagens</h2> </div> </div> <div class="p-6 space-y-6"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-4"> <div> <span class="text-purple-400 font-semibold">O que e:</span> <p class="text-neutral-300 mt-1"> Extensao que gera ou edita imagens contextualmente. Usuario seleciona area, descreve alteracao desejada, e IA executa. Edicao inline no navegador. </p> </div> <div> <span class="text-purple-400 font-semibold">Por que aprender:</span> <p class="text-neutral-300 mt-1"> Edicao de imagem com IA sem sair do fluxo de trabalho. Gera variacoes, remove fundos, adiciona elementos diretamente onde precisa. </p> </div> <div> <span class="text-purple-400 font-semibold">Conceitos-chave:</span> <p class="text-neutral-300 mt-1"> Image generation, Context awareness, Edit overlay, Inline editing. </p> </div> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Funcionalidades do Copilot</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start gap-2"> <span class="text-purple-400">1.</span> <span><strong>Gerar Variantes:</strong> Cria variacoes de imagens existentes</span> </li> <li class="flex items-start gap-2"> <span class="text-purple-400">2.</span> <span><strong>Remover Fundo:</strong> Remove background com 1 clique</span> </li> <li class="flex items-start gap-2"> <span class="text-purple-400">3.</span> <span><strong>Expandir:</strong> Estende imagem com outpainting</span> </li> <li class="flex items-start gap-2"> <span class="text-purple-400">4.</span> <span><strong>Editar Area:</strong> Seleciona regiao e descreve mudanca</span> </li> <li class="flex items-start gap-2"> <span class="text-purple-400">5.</span> <span><strong>Upscale:</strong> Aumenta resolucao com IA</span> </li> </ul> </div> <div class="bg-dark-700/50 rounded-lg p-4"> <h4 class="text-purple-400 font-semibold mb-3">Fluxo de Integracao</h4> <div class="flex flex-wrap items-center gap-2 text-xs"> <div class="bg-blue-500/20 border border-blue-500/50 rounded px-2 py-1 text-blue-400">Selecao no Browser</div> <span class="text-neutral-500">&rarr;</span> <div class="bg-amber-500/20 border border-amber-500/50 rounded px-2 py-1 text-amber-400">Captura + Prompt</div> <span class="text-neutral-500">&rarr;</span> <div class="bg-purple-500/20 border border-purple-500/50 rounded px-2 py-1 text-purple-400">Webhook Make</div> <span class="text-neutral-500">&rarr;</span> <div class="bg-emerald-500/20 border border-emerald-500/50 rounded px-2 py-1 text-emerald-400">DALL-E / Replicate</div> <span class="text-neutral-500">&rarr;</span> <div class="bg-pink-500/20 border border-pink-500/50 rounded px-2 py-1 text-pink-400">Exibe no Browser</div> </div> </div> <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4"> <h4 class="text-amber-400 font-semibold mb-3">Dicas de Implementacao</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start gap-2"> <span class="text-amber-400">-</span> <span>Use Replicate para modelos especificos (upscale, remove bg)</span> </li> <li class="flex items-start gap-2"> <span class="text-amber-400">-</span> <span>DALL-E 3 para geracao e edicao geral</span> </li> <li class="flex items-start gap-2"> <span class="text-amber-400">-</span> <span>Exiba loading overlay enquanto processa</span> </li> <li class="flex items-start gap-2"> <span class="text-amber-400">-</span> <span>Oferca opcao de download do resultado</span> </li> </ul> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <div class="flex items-center justify-between"> <div> <h3 class="font-bold text-lg mb-1">Proximo Modulo</h3> <p class="text-neutral-400">3.6 - Micro SaaS com Make</p> </div> <a href="modulo-3-6.html" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-medium rounded-lg transition-colors"> Continuar </a> </div> </div> <div class="flex justify-between mt-8"> <a href="modulo-3-4.html" class="px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 transition-colors"> Modulo Anterior </a> <a href="index.html" class="px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 transition-colors"> Voltar para Trilha 3 </a> </div> </main> <footer class="bg-dark-800 border-t border-dark-600 py-8"> <div class="max-w-6xl mx-auto px-4 text-center"> <p class="text-neutral-500 text-sm"> ARCKHÉ.Make - Baseado em 174 automacoes documentadas do grupo Telegram </p> <p class="text-neutral-600 text-xs mt-2"> Ultima atualizacao: Janeiro 2026 </p> </div> </footer> <script> function toggleTheme() {
       document.documentElement.classList.toggle('dark');
       const icon = document.getElementById('theme-icon');
       if (document.documentElement.classList.contains('dark')) {
@@ -670,7 +164,45 @@ async function captureAndAnalyze(imgElement) {
       } else {
         icon.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>';
       }
+    } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
