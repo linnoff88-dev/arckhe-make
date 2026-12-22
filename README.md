@@ -1,26 +1,32 @@
-[![arckhe-make — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-make/)
-
 # arckhe-make — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-make](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-make/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-make/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-make/](https://linnoff88-dev.github.io/arckhe-make/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `assets/` | Conteúdo publicado |
-| `doc/` | Conteúdo publicado |
-| `trilha1/` | Conteúdo publicado |
-| `trilha2/` | Conteúdo publicado |
-| `trilha3/` | Conteúdo publicado |
+- `assets`
+- `copy_public_assets.py`
+- `doc`
+- `generate_inventory.py`
+- `index.html`
+- `indice-topicos.html`
+- `sanitize_secrets.py`
+- `trilha1`
+- `trilha2`
+- `trilha3`
+- `workflow_inventory.json`
+- `workflows.html`
 
-## Navegação
+## Na mesma família (N13)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-make/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-make)
+Outros projetos do núcleo **N13** — Educação ARCKHÉ (cursos temáticos avulsos):
+
+- [curso-monetizacao](https://linnoff88-dev.github.io/arckhe-curso-monetizacao/guia/)
+- [do-prompt-ao-papel](https://linnoff88-dev.github.io/arckhe-do-prompt-ao-papel/guia/)
+- [curso-cinema-ia](https://linnoff88-dev.github.io/arckhe-curso-cinema-ia/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-make](https://github.com/linnoff88-dev/arckhe-make)
+ARCKHÉ AI · [arckhe-make](https://github.com/linnoff88-dev/arckhe-make)
